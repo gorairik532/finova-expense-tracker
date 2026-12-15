@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finova | Personal Finance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">F</div>
+        <span>finova</span>
+      </div>
+
+      <div class="sidebar-label">MENU</div>
+
+      <nav class="navigation">
+        <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+        <a href="#transactions" class="nav-link">⇄ Transactions</a>
+        <a href="#analytics" class="nav-link">◷ Analytics</a>
+        <a href="#budgets" class="nav-link">▤ Budgets</a>
+        <a href="#goals" class="nav-link">◎ Savings Goals</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-label">PREFERENCES</div>
+        <a href="#settings" class="nav-link">⚙ Settings</a>
+        <div class="profile">
+          <div class="avatar">R</div>
+          <div>
+            <strong>My Finova</strong>
+            <small>Personal Account</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR FINANCIAL SPACE</p>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Welcome back! Here's your financial overview.</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-button" id="exportBtn" title="Export CSV">↓</button>
+          <button class="primary-btn" id="addTransactionBtn">+ Add Transaction</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" id="dashboard">
+        <article class="summary-card balance-card">
+          <div class="card-top">
+            <span>Total Balance</span>
+            <span class="card-icon">◈</span>
+          </div>
+          <h2 id="totalBalance">₹0.00</h2>
+          <p>Available balance</p>
+        </article>
+
+        <article class="summary-card">
+          <div class="card-top">
+            <span>Total Income</span>
+            <span class="card-icon income-icon">↗</span>
+          </div>
+          <h2 id="totalIncome">₹0.00</h2>
+          <p class="positive">Money received</p>
+        </article>
+
+        <article class="summary-card">
+          <div class="card-top">
+            <span>Total Expenses</span>
+            <span class="card-icon expense-icon">↘</span>
+          </div>
+          <h2 id="totalExpenses">₹0.00</h2>
+          <p class="negative">Money spent</p>
+        </article>
+
+        <article class="summary-card">
+          <div class="card-top">
+            <span>Transactions</span>
+            <span class="card-icon">⇄</span>
+          </div>
+          <h2 id="transactionCount">0</h2>
+          <p>Total records</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="analytics">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Financial Overview</h3>
+              <p>Your income and expenses</p>
+            </div>
+            <select id="chartPeriod">
+              <option value="6">Last 6 months</option>
+              <option value="12">Last 12 months</option>
+            </select>
+          </div>
+          <canvas id="overviewChart"></canvas>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Spending Breakdown</h3>
+              <p>Where your money goes</p>
+            </div>
+          </div>
+          <canvas id="categoryChart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading">
+          <div>
+            <h3>Recent Transactions</h3>
+            <p>Track your latest money activity</p>
+          </div>
+          <button class="text-button" id="viewAllBtn">View All →</button>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="Search transactions...">
+
+          <select id="typeFilter">
+            <option value="all">All Types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>TRANSACTION</th>
+                <th>CATEGORY</th>
+                <th>DATE</th>
+                <th>TYPE</th>
+                <th>AMOUNT</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="transactionList"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div>⇄</div>
+          <h3>No transactions yet</h3>
+          <p>Add your first transaction to get started.</p>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel" id="budgets">
+          <div class="panel-heading">
+            <div>
+              <h3>Monthly Budgets</h3>
+              <p>Keep your spending under control</p>
+            </div>
+            <button class="small-btn" id="addBudgetBtn">+ Add</button>
+          </div>
+          <div id="budgetList" class="feature-list">
+            <p class="placeholder">Your budgets will appear here.</p>
+          </div>
+        </article>
+
+        <article class="panel" id="goals">
+          <div class="panel-heading">
+            <div>
+              <h3>Savings Goals</h3>
+              <p>Make progress towards your dreams</p>
+            </div>
+            <button class="small-btn" id="addGoalBtn">+ Add</button>
+          </div>
+          <div id="goalList" class="feature-list">
+            <p class="placeholder">Your savings goals will appear here.</p>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>Finova © 2026</span>
+        <span>Take control of your finances.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <div class="modal" id="transactionModal">
+    <div class="modal-content">
+      <div class="modal-heading">
+        <div>
+          <h2 id="modalTitle">Add Transaction</h2>
+          <p>Enter your transaction details</p>
+        </div>
+        <button class="close-btn" id="closeModalBtn">×</button>
+      </div>
+
+      <form id="transactionForm">
+        <input type="hidden" id="transactionId">
+
+        <label for="transactionName">Description</label>
+        <input type="text" id="transactionName" placeholder="e.g. Grocery shopping" required>
+
+        <label for="transactionAmount">Amount (₹)</label>
+        <input type="number" id="transactionAmount" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+        <label for="transactionType">Transaction Type</label>
+        <select id="transactionType" required>
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+
+        <label for="transactionCategory">Category</label>
+        <select id="transactionCategory" required>
+          <option value="Food">Food</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Education">Education</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Health">Health</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="transactionDate">Date</label>
+        <input type="date" id="transactionDate" required>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="primary-btn">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
