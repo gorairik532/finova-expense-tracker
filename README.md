@@ -1,5 +1,4 @@
-<div align="center">
-  <img src="./finova-preview.jpg.jpeg" width="1500" alt="Rik Gorai"/>
+
   # 💜 FINOVA – Personal Expense Tracker
 
 A modern personal finance management application built using HTML, CSS and JavaScript.
@@ -10,7 +9,7 @@ A modern personal finance management application built using HTML, CSS and JavaS
 
 ## 📸 Application Preview
 
-[![Finova Dashboard](./finova-dashboard-preview.jpg)](https://finova-expense-tracker-five.vercel.app/)
+[![Finova Dashboard](./finova-dashboard-preview.jpeg)](https://finova-expense-tracker-five.vercel.app/)
 
 *Click the dashboard preview to open the live application.*
 
